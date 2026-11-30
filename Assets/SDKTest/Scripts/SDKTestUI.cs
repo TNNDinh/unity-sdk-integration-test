@@ -33,7 +33,13 @@ namespace SDKTest
 
         void Awake()
         {
-            font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            // Mặc định Unity khoá 30 FPS trên Android/iOS (targetFrameRate = -1).
+            // Chạy theo tần số quét thật của màn hình (60/90/120 Hz).
+            QualitySettings.vSyncCount = 0;
+            int hz = Mathf.RoundToInt((float)Screen.currentResolution.refreshRateRatio.value);
+            Application.targetFrameRate = hz >= 30 ? hz : 60;
+
+            font =Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
             firebase = gameObject.AddComponent<FirebaseManager>();
             iap = gameObject.AddComponent<IAPManager>();
@@ -56,7 +62,9 @@ namespace SDKTest
 
         void Start()
         {
-            SDKLog.Info("App", $"Platform: {Application.platform}, Unity {Application.unityVersion}");
+            SDKLog.Info("App", $"Platform: {Application.platform}, Unity {Application.unityVersion}, " +
+                               $"targetFrameRate: {Application.targetFrameRate} " +
+                               $"(màn hình {Screen.currentResolution.refreshRateRatio.value:0} Hz)");
             if (!autoInitialize) return;
             firebase.Initialize();
             iap.Initialize();
