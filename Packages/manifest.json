@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.applovin.mediation.ads": "8.7.0",
     "com.google.ads.mobile": "11.7.0",
     "com.google.external-dependency-manager": "1.2.190",
     "com.google.firebase.analytics": "file:../GooglePackages/com.google.firebase.analytics-14.2.0.tgz",
@@ -63,6 +64,15 @@
       "scopes": [
         "com.google.external-dependency-manager",
         "com.google.ads.mobile"
+      ]
+    },
+    {
+      "name": "AppLovin MAX Unity",
+      "url": "https://unity.packages.applovin.com/",
+      "scopes": [
+        "com.applovin.mediation.ads",
+        "com.applovin.mediation.adapters",
+        "com.applovin.mediation.dsp"
       ]
     }
   ]
