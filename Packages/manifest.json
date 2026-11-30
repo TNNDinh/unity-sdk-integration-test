@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.google.ads.mobile": "11.7.0",
     "com.google.external-dependency-manager": "1.2.190",
     "com.google.firebase.analytics": "file:../GooglePackages/com.google.firebase.analytics-14.2.0.tgz",
     "com.google.firebase.app": "file:../GooglePackages/com.google.firebase.app-14.2.0.tgz",
@@ -60,7 +61,8 @@
       "name": "package.openupm.com",
       "url": "https://package.openupm.com",
       "scopes": [
-        "com.google.external-dependency-manager"
+        "com.google.external-dependency-manager",
+        "com.google.ads.mobile"
       ]
     }
   ]
