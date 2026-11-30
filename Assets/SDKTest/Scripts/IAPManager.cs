@@ -40,7 +40,7 @@ namespace SDKTest
             }
 
             var module = StandardPurchasingModule.Instance();
-            module.useFakeStoreUIMode = FakeStoreUIMode.StandardUser; // popup xác nhận mua
+            module.useFakeStoreUIMode = SDKConfig.IapFakeStoreUIMode; // xem SDKConfig
             module.useFakeStoreAlways = SDKConfig.IapUseFakeStoreOnDevice;
             SDKLog.Info(Tag, module.useFakeStoreAlways || Application.isEditor
                 ? "Chế độ: Fake Store (sandbox, không cần tài khoản store)."

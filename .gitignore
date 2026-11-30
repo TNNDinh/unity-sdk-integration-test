@@ -49,3 +49,9 @@ Assets/Plugins/Android/*.aar.meta
 Assets/Plugins/Android/*.jar
 Assets/Plugins/Android/*.jar.meta
 Assets/StreamingAssets.meta
+
+# Thư viện Firebase dạng maven cục bộ — EDM tự sinh lại khi resolve (22 MB)
+Assets/GeneratedLocalRepo/
+Assets/GeneratedLocalRepo.meta
+# Cache tạm của Unity/Android build
+.utmp/

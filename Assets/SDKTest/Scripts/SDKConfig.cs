@@ -44,6 +44,13 @@ namespace SDKTest
         // Đổi thành false khi đã có tài khoản và tạo sản phẩm thật trên store.
         public const bool IapUseFakeStoreOnDevice = true;
 
+        // Giao diện Fake Store khi bấm mua:
+        //  Default       → không hiện popup, mua luôn thành công
+        //  StandardUser  → popup Buy / Cancel (giống người dùng thật)
+        //  DeveloperUser → popup chọn kết quả: thành công hoặc từng loại lỗi (UserCancelled, PaymentDeclined, ...)
+        public const UnityEngine.Purchasing.FakeStoreUIMode IapFakeStoreUIMode =
+            UnityEngine.Purchasing.FakeStoreUIMode.StandardUser;
+
         public const string ProductCoins = "com.sdktest.coins100";       // Consumable
         public const string ProductRemoveAds = "com.sdktest.removeads";   // Non-consumable
         public const string ProductVip = "com.sdktest.vip_monthly";       // Subscription
